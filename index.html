@@ -23,106 +23,49 @@
     --sans: 'Inter', -apple-system, sans-serif;
   }
   *{box-sizing:border-box; margin:0; padding:0;}
-  html,body{
-    background: var(--bg);
-    color: var(--ink);
-    font-family: var(--sans);
-    height:100%;
-    overflow:hidden;
-  }
+  html,body{ background: var(--bg); color: var(--ink); font-family: var(--sans); height:100%; overflow:hidden; }
   #app{ height:100vh; display:flex; flex-direction:column; }
 
-  /* ---------- Top bar ---------- */
-  #topbar{
-    display:flex; align-items:center; justify-content:space-between;
-    padding: 18px 28px;
-    border-bottom: 1px solid var(--line);
-    flex-shrink:0;
-  }
+  #topbar{ display:flex; align-items:center; justify-content:space-between; padding: 18px 28px; border-bottom: 1px solid var(--line); flex-shrink:0; }
   #brand{ display:flex; align-items:center; gap:10px; }
-  #brand .mark{
-    width:20px; height:20px; position:relative; flex-shrink:0;
-  }
+  #brand .mark{ width:20px; height:20px; position:relative; flex-shrink:0; }
   #brand .mark svg{ width:100%; height:100%; display:block; }
   #brand span{ font-family: var(--serif); font-size:19px; letter-spacing:0.02em; font-style:italic; }
   #topbar .actions{ display:flex; align-items:center; gap:10px; }
-  button{
-    font-family: var(--sans); font-size:13px; color:var(--ink);
-    background:transparent; border:1px solid var(--line);
-    padding:8px 14px; border-radius:3px; cursor:pointer;
-    letter-spacing:0.02em; transition: border-color .15s, background .15s;
-  }
+  button{ font-family: var(--sans); font-size:13px; color:var(--ink); background:transparent; border:1px solid var(--line); padding:8px 14px; border-radius:3px; cursor:pointer; letter-spacing:0.02em; transition: border-color .15s, background .15s; }
   button:hover{ border-color:var(--ink-faint); background:var(--bg-hover); }
   button.primary{ border-color:var(--ember-dim); color:var(--ember); }
   button.primary:hover{ background: rgba(201,138,75,0.08); border-color:var(--ember); }
   button.icon{ padding:8px 10px; }
   input[type=file]{ display:none; }
 
-  /* ---------- Library ---------- */
   #library{ flex:1; overflow-y:auto; padding: 36px 28px 60px; }
   #library-inner{ max-width: 980px; margin:0 auto; }
-  #lib-head{ display:flex; align-items:baseline; justify-content:space-between; margin-bottom:28px; gap:12px; }
+  #lib-head{ display:flex; align-items:baseline; justify-content:space-between; margin-bottom:28px; gap:12px; flex-wrap:wrap; }
   #lib-head h1{ font-family:var(--sans); font-weight:500; font-size:13px; letter-spacing:0.14em; text-transform:uppercase; color:var(--ink-dim); }
-  #lib-head-right{ display:flex; align-items:center; gap:14px; }
-  #lib-count{ font-size:12px; color:var(--ink-faint); }
-  #reload-btn{ font-size:11px; padding:5px 10px; }
+  #lib-head-right{ display:flex; align-items:center; gap:10px; }
+  #lib-count{ font-size:12px; color:var(--ink-faint); margin-left:4px; }
+  #reload-btn, #export-btn, #import-btn{ font-size:11px; padding:6px 10px; }
 
-  .lib-notice{
-    border:1px solid var(--ember-dim);
-    background: rgba(201,138,75,0.07);
-    color: var(--ink);
-    font-size:12.5px;
-    line-height:1.6;
-    padding: 12px 16px;
-    border-radius:4px;
-    margin-bottom:20px;
-    cursor:pointer;
-    display:none;
-  }
+  .lib-notice{ border:1px solid var(--ember-dim); background: rgba(201,138,75,0.07); color: var(--ink); font-size:12.5px; line-height:1.6; padding: 12px 16px; border-radius:4px; margin-bottom:20px; cursor:pointer; display:none; }
   .lib-notice b{ color: var(--ember); }
+  .lib-notice code{ color:var(--ink); background:rgba(255,255,255,0.06); padding:1px 5px; border-radius:3px; }
   .lib-notice .dismiss-hint{ color: var(--ink-faint); font-size:11px; display:block; margin-top:4px; }
 
-  #dropzone{
-    border: 1px dashed var(--line);
-    border-radius: 4px;
-    padding: 48px 24px;
-    text-align:center;
-    color: var(--ink-faint);
-    font-size:13px;
-    margin-bottom: 36px;
-    transition: border-color .15s, color .15s;
-    cursor:pointer;
-  }
+  #dropzone{ border: 1px dashed var(--line); border-radius: 4px; padding: 48px 24px; text-align:center; color: var(--ink-faint); font-size:13px; margin-bottom: 36px; transition: border-color .15s, color .15s; cursor:pointer; }
   #dropzone.drag{ border-color: var(--ember); color: var(--ember); }
   #dropzone .dz-title{ font-family:var(--serif); font-style:italic; font-size:17px; color:var(--ink-dim); margin-bottom:6px; }
   #dropzone.drag .dz-title{ color: var(--ember); }
 
-  #grid{
-    display:grid;
-    grid-template-columns: repeat(auto-fill, minmax(132px, 1fr));
-    gap: 28px 22px;
-  }
+  #grid{ display:grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 28px 22px; }
   .book-card{ cursor:pointer; }
-  .cover{
-    width:100%; aspect-ratio: 2/3;
-    background: var(--bg-raised);
-    border: 1px solid var(--line);
-    border-radius: 2px;
-    display:flex; align-items:center; justify-content:center;
-    overflow:hidden;
-    position:relative;
-    transition: border-color .15s, transform .15s;
-  }
+  .cover{ width:100%; aspect-ratio: 2/3; background: var(--bg-raised); border: 1px solid var(--line); border-radius: 2px; display:flex; align-items:center; justify-content:center; overflow:hidden; position:relative; transition: border-color .15s, transform .15s; }
   .book-card:hover .cover{ border-color: var(--ink-faint); transform: translateY(-2px); }
   .cover img{ width:100%; height:100%; object-fit:cover; display:block; }
-  .cover .fallback{
-    font-family: var(--serif); font-style:italic; font-size:13px;
-    color: var(--ink-dim); text-align:center; padding:14px; line-height:1.4;
-  }
-  .progress-pip{
-    position:absolute; bottom:0; left:0; right:0; height:2px; background: rgba(255,255,255,0.06);
-  }
+  .cover .fallback{ font-family: var(--serif); font-style:italic; font-size:13px; color: var(--ink-dim); text-align:center; padding:14px; line-height:1.4; }
+  .progress-pip{ position:absolute; bottom:0; left:0; right:0; height:2px; background: rgba(255,255,255,0.06); }
   .progress-pip i{ display:block; height:100%; background: var(--ember); }
+  .resume-badge{ position:absolute; bottom:6px; left:6px; right:6px; background:rgba(0,0,0,.72); color:#e9d9c4; font-family:var(--sans); font-size:10.5px; padding:3px 6px; border-radius:4px; text-align:center; }
   .book-title{ font-family: var(--serif); font-size:14px; margin-top:10px; line-height:1.3; color: var(--ink); }
   .book-author{ font-size:11px; color: var(--ink-faint); margin-top:2px; }
 
@@ -130,74 +73,60 @@
   #empty-state .es-title{ font-family:var(--serif); font-style:italic; font-size:20px; color:var(--ink-dim); margin-bottom:8px; }
   #empty-state p{ font-size:13px; max-width:360px; margin:0 auto; line-height:1.6; }
 
-  /* ---------- Reader ---------- */
   #reader{ flex:1; display:none; flex-direction:column; overflow:hidden; position:relative; }
   #reader.active{ display:flex; }
-  #reader-bar{
-    display:flex; align-items:center; justify-content:space-between;
-    padding: 14px 24px; border-bottom:1px solid var(--line); flex-shrink:0;
-  }
+  #reader-bar{ display:flex; align-items:center; justify-content:space-between; padding: 14px 24px; border-bottom:1px solid var(--line); flex-shrink:0; }
   #reader-bar .left{ display:flex; align-items:center; gap:10px; min-width:0; }
   #reader-title{ font-family:var(--serif); font-style:italic; font-size:14px; color:var(--ink-dim); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width: 300px; }
-  #reader-bar .right{ display:flex; align-items:center; gap:8px; }
+  #reader-bar .right{ display:flex; align-items:center; gap:10px; }
+  #page-position{ font-family:var(--sans); font-size:12px; color:var(--ink-faint); white-space:nowrap; }
+  #bookmark-btn{ display:inline-flex; align-items:center; gap:4px; font-size:12.5px; }
+  #bookmark-btn.active{ color:var(--ember); border-color:var(--ember-dim); }
 
   #font-controls{ display:flex; align-items:center; gap:2px; border:1px solid var(--line); border-radius:3px; }
   #font-controls button{ border:none; padding:7px 10px; }
   #font-controls span{ font-size:11px; padding:0 6px; color:var(--ink-faint); }
 
-  #page-wrap{ flex:1; overflow-y:auto; }
+  #page-wrap{ flex:1; overflow:hidden; position:relative; }
   #page{
-    max-width: 640px; margin: 0 auto; padding: 64px 32px 120px;
-    font-family: var(--serif);
-    font-size: 18px;
-    line-height: 1.85;
-    color: var(--ink);
+    position:absolute; top:0; left:0; height:100%; box-sizing:border-box;
+    padding: 64px 0 60px;
+    font-family: var(--serif); font-size: 18px; line-height: 1.85; color: var(--ink);
+    column-fill: auto;
+    transition: transform .22s ease;
   }
-  #page h1, #page h2, #page h3{ font-style:italic; font-weight:600; line-height:1.3; margin: 1.4em 0 0.6em; color:#f1eee2; }
+  #page h1, #page h2, #page h3{ font-style:italic; font-weight:600; line-height:1.3; margin: 1.4em 0 0.6em; color:#f1eee2; break-after:avoid; }
   #page p{ margin: 0 0 1.1em; }
-  #page img{ max-width:100%; height:auto; display:block; margin: 1.5em auto; border-radius:2px; }
+  #page img, #page svg{ max-width:100%; max-height: calc(100% - 8px); width:auto; height:auto; display:block; margin: 1.5em auto; border-radius:2px; object-fit:contain; break-inside:avoid; }
+  #page table, #page pre, #page blockquote{ break-inside:avoid; }
   #page a{ color: var(--ember); }
   #page table{ border-collapse:collapse; margin:1.2em 0; width:100%; }
   #page td, #page th{ border:1px solid var(--line); padding:6px 10px; font-size:0.9em; }
   #page::selection, #page *::selection{ background: rgba(201,138,75,0.28); }
 
-  #reader-footer{
-    flex-shrink:0; padding: 12px 24px; border-top:1px solid var(--line);
-    display:flex; align-items:center; gap:16px;
-  }
+  .page-tap-zone{ position:absolute; top:0; bottom:0; width:28%; z-index:5; cursor:pointer; background:transparent; }
+  .page-tap-zone.left{ left:0; }
+  .page-tap-zone.right{ right:0; }
+
+  #reader-footer{ flex-shrink:0; padding: 12px 24px; border-top:1px solid var(--line); display:flex; align-items:center; gap:16px; }
   #chapter-progress{ flex:1; height:2px; background: var(--line); position:relative; cursor:pointer; border-radius:2px; }
   #chapter-progress i{ position:absolute; left:0; top:0; bottom:0; background: var(--ember); border-radius:2px; }
   #footer-label{ font-size:11px; color: var(--ink-faint); white-space:nowrap; min-width:80px; text-align:right; }
 
-  #loading-msg{ position:fixed; bottom:22px; left:50%; transform:translateX(-50%);
-    background: var(--bg-raised); border:1px solid var(--line); padding:9px 16px;
-    border-radius:3px; font-size:12px; color:var(--ink-dim); display:none; z-index:50; }
+  #loading-msg{ position:fixed; bottom:22px; left:50%; transform:translateX(-50%); background: var(--bg-raised); border:1px solid var(--line); padding:9px 16px; border-radius:3px; font-size:12px; color:var(--ink-dim); display:none; z-index:50; }
   #loading-msg.show{ display:block; }
 
-  /* ---------- Table of contents panel ---------- */
-  #toc-overlay{
-    position:absolute; inset:0; background:rgba(0,0,0,0.45);
-    opacity:0; pointer-events:none; transition:opacity .18s; z-index:40;
-  }
+  #toast{ position:fixed; bottom:22px; left:50%; transform:translateX(-50%) translateY(12px); background: var(--bg-raised); color:var(--ink); border:1px solid var(--line); font-size:13px; padding:9px 16px; border-radius:6px; opacity:0; pointer-events:none; transition:opacity .2s ease, transform .2s ease; z-index:200; }
+  #toast.show{ opacity:1; transform:translateX(-50%) translateY(0); }
+
+  #toc-overlay{ position:absolute; inset:0; background:rgba(0,0,0,0.45); opacity:0; pointer-events:none; transition:opacity .18s; z-index:40; }
   #toc-overlay.open{ opacity:1; pointer-events:auto; }
-  #toc-panel{
-    position:absolute; top:0; bottom:0; left:0; width:300px; max-width:82vw;
-    background: var(--bg-raised); border-right:1px solid var(--line);
-    transform: translateX(-100%); transition: transform .2s ease; z-index:41;
-    display:flex; flex-direction:column;
-  }
+  #toc-panel{ position:absolute; top:0; bottom:0; left:0; width:300px; max-width:82vw; background: var(--bg-raised); border-right:1px solid var(--line); transform: translateX(-100%); transition: transform .2s ease; z-index:41; display:flex; flex-direction:column; }
   #toc-panel.open{ transform: translateX(0); }
-  #toc-header{
-    display:flex; align-items:center; justify-content:space-between;
-    padding:16px 18px; border-bottom:1px solid var(--line); flex-shrink:0;
-  }
+  #toc-header{ display:flex; align-items:center; justify-content:space-between; padding:16px 18px; border-bottom:1px solid var(--line); flex-shrink:0; }
   #toc-header span{ font-family:var(--serif); font-style:italic; font-size:15px; color:var(--ink-dim); }
   #toc-list{ flex:1; overflow-y:auto; padding: 10px 0; }
-  .toc-item{
-    padding: 9px 18px; font-size:13px; color: var(--ink-dim);
-    cursor:pointer; line-height:1.4; border-left:2px solid transparent;
-    transition: background .12s, color .12s;
-  }
+  .toc-item{ padding: 9px 18px; font-size:13px; color: var(--ink-dim); cursor:pointer; line-height:1.4; border-left:2px solid transparent; transition: background .12s, color .12s; }
   .toc-item:hover{ background: var(--bg-hover); color: var(--ink); }
   .toc-item.active{ color: var(--ember); border-left-color: var(--ember); background: rgba(201,138,75,0.06); }
 
@@ -232,7 +161,10 @@
       <div id="lib-head">
         <h1>Your library</h1>
         <div id="lib-head-right">
-          <button class="icon" id="reload-btn" title="Re-check Files/Books.txt">&#8635; Reload</button>
+          <button class="icon" id="reload-btn" title="Re-check Files/Books.json">&#8635; Reload</button>
+          <button class="icon" id="export-btn" title="Download Books.json with current bookmarks">&#8681; Export Books.json</button>
+          <button class="icon" id="import-btn" title="Load a Books.json to restore bookmarks">&#8682; Import Books.json</button>
+          <input type="file" id="import-file-input" accept="application/json,.json">
           <span id="lib-count"></span>
         </div>
       </div>
@@ -265,6 +197,8 @@
         <span id="reader-title"></span>
       </div>
       <div class="right">
+        <span id="page-position"></span>
+        <button class="icon" id="bookmark-btn" title="Save your place here">&#9733; Bookmark</button>
         <div id="font-controls">
           <button id="font-dec" title="Smaller text">A&minus;</button>
           <span id="font-size-label">18</span>
@@ -272,23 +206,30 @@
         </div>
       </div>
     </div>
-    <div id="page-wrap"><div id="page"></div></div>
+    <div id="page-wrap">
+      <div class="page-tap-zone left" id="tap-prev" title="Previous page"></div>
+      <div class="page-tap-zone right" id="tap-next" title="Next page"></div>
+      <div id="page"></div>
+    </div>
     <div id="reader-footer">
-      <button class="icon" id="prev-chapter" title="Previous chapter">&larr;</button>
+      <button class="icon" id="prev-chapter" title="Previous">&larr;</button>
       <div id="chapter-progress"><i id="chapter-progress-fill"></i></div>
-      <button class="icon" id="next-chapter" title="Next chapter">&rarr;</button>
+      <button class="icon" id="next-chapter" title="Next">&rarr;</button>
       <span id="footer-label"></span>
     </div>
   </div>
 
 </div>
 <div id="loading-msg"></div>
+<div id="toast"></div>
 <style id="chapter-css"></style>
 
 <script>
 const library = [];
 let currentBook = null;
 let currentChapterIndex = 0;
+let currentPageInChapter = 0;
+let pagesInChapter = 1;
 let fontSize = 18;
 
 const el = id => document.getElementById(id);
@@ -310,11 +251,134 @@ function showLibraryNotice(html){
 }
 el('lib-notice').addEventListener('click', ()=>{ el('lib-notice').style.display = 'none'; });
 
+function showToast(text){
+  const t = el('toast');
+  t.textContent = text;
+  t.classList.add('show');
+  clearTimeout(showToast._timer);
+  showToast._timer = setTimeout(()=>t.classList.remove('show'), 2200);
+}
+
+/* ---------- bookmark storage ----------
+   Bookmarks live in localStorage as the working copy, keyed by the book's
+   source filename. Books.json (fetched from Files/) can seed initial
+   bookmarks, and Export/Import round-trip the whole set as a JSON file so
+   bookmarks can be committed back into the repo or moved between devices. */
+
+const BOOKMARK_KEY = 'ereader-bookmarks-v1';
+
+function loadBookmarksStore(){
+  try{ return JSON.parse(localStorage.getItem(BOOKMARK_KEY) || '{}'); }
+  catch(e){ return {}; }
+}
+function saveBookmarksStore(store){
+  try{ localStorage.setItem(BOOKMARK_KEY, JSON.stringify(store)); }
+  catch(e){ console.error('failed to save bookmarks', e); }
+}
+function getBookmark(fileKey){
+  if(!fileKey) return null;
+  return loadBookmarksStore()[fileKey] || null;
+}
+function setBookmarkForKey(fileKey, bookmark){
+  if(!fileKey) return;
+  const store = loadBookmarksStore();
+  store[fileKey] = bookmark;
+  saveBookmarksStore(store);
+}
+
+function currentChapterTitle(){
+  if(currentBook && currentBook.toc){
+    const match = currentBook.toc.find(e => findSpineIndex(e.pathNoFrag) === currentChapterIndex);
+    if(match) return match.title;
+  }
+  return `Chapter ${currentChapterIndex + 1}`;
+}
+
+/* whole-book page estimate, using known per-chapter page counts and the
+   average of chapters visited so far for any not yet measured */
+function estimateGlobalPage(){
+  const counts = currentBook.chapterPageCounts;
+  const known = counts.filter(c => c != null);
+  const avg = known.length ? known.reduce((a,b)=>a+b,0) / known.length : pagesInChapter;
+  let cumulative = 0;
+  for(let i = 0; i < currentChapterIndex; i++){
+    cumulative += (counts[i] != null) ? counts[i] : avg;
+  }
+  return Math.round(cumulative) + currentPageInChapter + 1;
+}
+
+function saveCurrentBookmark(){
+  if(!currentBook) return;
+  const key = currentBook.sourceFile;
+  const bookmark = {
+    chapterIndex: currentChapterIndex,
+    pageIndexInChapter: currentPageInChapter,
+    pagesInChapter,
+    chapterTitle: currentChapterTitle(),
+    page: estimateGlobalPage(),
+    savedAt: new Date().toISOString()
+  };
+  currentBook.bookmark = bookmark;
+  setBookmarkForKey(key, bookmark);
+  el('bookmark-btn').classList.add('active');
+  showToast(`Bookmarked — ${bookmark.chapterTitle}, page ${bookmark.page}`);
+}
+
+/* ---------- import / export Books.json ---------- */
+
+function exportBooksJson(){
+  const store = loadBookmarksStore();
+  const manifest = library.map(book=>{
+    const entry = { file: book.sourceFile };
+    const bm = store[book.sourceFile] || book.bookmark;
+    if(bm) entry.bookmark = bm;
+    return entry;
+  });
+  const blob = new Blob([JSON.stringify(manifest, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'Books.json';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url), 1000);
+  showToast('Books.json downloaded — commit it into Files/ to keep bookmarks in sync');
+}
+
+function importBooksJson(file){
+  const reader = new FileReader();
+  reader.onload = () => {
+    let data;
+    try{ data = JSON.parse(reader.result); }
+    catch(err){ showLibraryNotice(`<b>That file isn't valid JSON:</b><br>${err.message}`); return; }
+    if(!Array.isArray(data)){ showLibraryNotice(`<b>Books.json must be a JSON array.</b>`); return; }
+
+    const store = loadBookmarksStore();
+    let updated = 0;
+    data.forEach(item=>{
+      const entry = typeof item === 'string' ? { file: item } : item;
+      if(!entry || !entry.file) return;
+      if(entry.bookmark){
+        store[entry.file] = entry.bookmark;
+        updated++;
+      }
+      const match = library.find(b => b.sourceFile === entry.file);
+      if(match && entry.bookmark) match.bookmark = entry.bookmark;
+    });
+    saveBookmarksStore(store);
+    renderLibrary();
+    showLibraryNotice(`<b>Imported ${updated} bookmark${updated===1?'':'s'} from Books.json.</b>`);
+  };
+  reader.onerror = () => showLibraryNotice(`<b>Couldn't read that file.</b>`);
+  reader.readAsText(file);
+}
+
 /* ---------- path + blob helpers ---------- */
 
 function resolvePath(base, rel){
   if(!rel) return base;
-  if(/^[a-z]+:/i.test(rel)) return rel; // absolute URL (http, data, etc) - leave alone
+  if(/^[a-z]+:/i.test(rel)) return rel;
   if(rel.startsWith('/')) return rel.slice(1);
   const baseParts = base.split('/').slice(0, -1);
   const relParts = rel.split('/');
@@ -350,7 +414,6 @@ async function zipFileToBlobUrl(book, path){
   return url;
 }
 
-/* resolve url(...) references inside a chunk of CSS text against cssPath, using the zip */
 async function resolveCssUrls(cssText, cssPath, book){
   const urlRegex = /url\(\s*(['"]?)([^'")]+)\1\s*\)/g;
   const seen = new Set();
@@ -363,14 +426,11 @@ async function resolveCssUrls(cssText, cssPath, book){
     if(/^(data:|https?:|blob:)/i.test(rawUrl)) continue;
     const resolved = resolvePath(cssPath, rawUrl.split('#')[0]);
     const blobUrl = await zipFileToBlobUrl(book, resolved);
-    if(blobUrl){
-      cssText = cssText.split(full).join(`url("${blobUrl}")`);
-    }
+    if(blobUrl) cssText = cssText.split(full).join(`url("${blobUrl}")`);
   }
   return cssText;
 }
 
-/* gather a chapter's own <link rel=stylesheet> + <style> content, scoped to #page */
 async function buildChapterCss(doc, chapterPath, book){
   let combined = '';
   const head = doc.querySelector('head') || doc;
@@ -394,7 +454,7 @@ async function buildChapterCss(doc, chapterPath, book){
   return combined.trim();
 }
 
-/* ---------- TOC extraction (EPUB3 nav.xhtml or EPUB2 NCX) ---------- */
+/* ---------- TOC extraction ---------- */
 
 function parseNavList(olEl, basePath, level, out){
   for(const li of Array.from(olEl.children)){
@@ -404,12 +464,7 @@ function parseNavList(olEl, basePath, level, out){
       const title = a.textContent.trim().replace(/\s+/g,' ');
       const href = a.getAttribute('href');
       const [pathPart, fragment] = href ? href.split('#') : [null, null];
-      out.push({
-        title: title || '(untitled)',
-        pathNoFrag: pathPart ? resolvePath(basePath, pathPart) : null,
-        fragment: fragment || null,
-        level
-      });
+      out.push({ title: title || '(untitled)', pathNoFrag: pathPart ? resolvePath(basePath, pathPart) : null, fragment: fragment || null, level });
     }
     const subOl = li.querySelector(':scope > ol');
     if(subOl) parseNavList(subOl, basePath, level+1, out);
@@ -423,19 +478,13 @@ function parseNcxList(navPoints, basePath, level, out){
     const content = np.querySelector(':scope > content');
     const href = content ? content.getAttribute('src') : null;
     const [pathPart, fragment] = href ? href.split('#') : [null, null];
-    out.push({
-      title: labelText ? labelText.textContent.trim() : '(untitled)',
-      pathNoFrag: pathPart ? resolvePath(basePath, pathPart) : null,
-      fragment: fragment || null,
-      level
-    });
+    out.push({ title: labelText ? labelText.textContent.trim() : '(untitled)', pathNoFrag: pathPart ? resolvePath(basePath, pathPart) : null, fragment: fragment || null, level });
     const children = np.querySelectorAll(':scope > navpoint');
     if(children.length) parseNcxList(children, basePath, level+1, out);
   }
 }
 
 async function extractToc(zip, opfPath, manifestItems){
-  // EPUB3: manifest item with properties="nav"
   const navItem = Object.values(manifestItems).find(i => (i.properties||'').split(/\s+/).includes('nav'));
   if(navItem){
     const navPath = resolvePath(opfPath, navItem.href);
@@ -457,7 +506,6 @@ async function extractToc(zip, opfPath, manifestItems){
       }catch(e){ console.error('nav parse failed', e); }
     }
   }
-  // EPUB2: NCX
   const ncxItem = Object.values(manifestItems).find(i => (i.mediaType||'').includes('ncx'));
   if(ncxItem){
     const ncxPath = resolvePath(opfPath, ncxItem.href);
@@ -475,12 +523,63 @@ async function extractToc(zip, opfPath, manifestItems){
       }catch(e){ console.error('ncx parse failed', e); }
     }
   }
-  return null; // caller falls back to plain chapter list
+  return null;
+}
+
+/* ---------- cover extraction (with fallbacks) ---------- */
+
+async function extractCover(zip, opfPath, opfDoc, manifestItems, chapters){
+  let coverItem = null;
+  const coverMeta = opfDoc.querySelector('metadata meta[name="cover"]');
+  const coverId = coverMeta?.getAttribute('content');
+  if(coverId && manifestItems[coverId] && manifestItems[coverId].mediaType.startsWith('image')){
+    coverItem = manifestItems[coverId];
+  }
+  if(!coverItem){
+    coverItem = Object.values(manifestItems).find(i => (i.properties||'').split(/\s+/).includes('cover-image'));
+  }
+  if(!coverItem){
+    coverItem = Object.values(manifestItems).find(i => i.mediaType.startsWith('image') && /cover/i.test(i.href));
+  }
+  if(!coverItem && chapters && chapters.length){
+    try{
+      const firstFile = zip.file(chapters[0]) || zip.file(decodeURIComponent(chapters[0]));
+      if(firstFile){
+        const text = await firstFile.async('text');
+        let doc = new DOMParser().parseFromString(text, 'application/xhtml+xml');
+        if(doc.querySelector('parsererror')) doc = new DOMParser().parseFromString(text, 'text/html');
+        const img = doc.querySelector('img, image');
+        if(img){
+          const src = img.getAttribute('src') || img.getAttribute('xlink:href') || img.getAttribute('href');
+          if(src){
+            const imgPath = resolvePath(chapters[0], src);
+            const file = zip.file(imgPath) || zip.file(decodeURIComponent(imgPath));
+            if(file){
+              const data = await file.async('uint8array');
+              return URL.createObjectURL(new Blob([data], { type: mimeFor(imgPath) }));
+            }
+          }
+        }
+      }
+    }catch(e){ /* best effort */ }
+  }
+  if(!coverItem){
+    coverItem = Object.values(manifestItems).find(i => i.mediaType.startsWith('image'));
+  }
+  if(coverItem){
+    const coverPath = resolvePath(opfPath, coverItem.href);
+    const coverFile = zip.file(coverPath) || zip.file(decodeURIComponent(coverPath));
+    if(coverFile){
+      const data = await coverFile.async('uint8array');
+      return URL.createObjectURL(new Blob([data], { type: mimeFor(coverPath) }));
+    }
+  }
+  return null;
 }
 
 /* ---------- EPUB parsing ---------- */
 
-async function parseEpub(fileOrBlob, fallbackName){
+async function parseEpub(fileOrBlob, fallbackName, sourceFile){
   const zip = await JSZip.loadAsync(fileOrBlob);
   const containerFile = zip.file('META-INF/container.xml');
   if(!containerFile) throw new Error('Not a valid EPUB (missing container.xml)');
@@ -511,39 +610,26 @@ async function parseEpub(fileOrBlob, fallbackName){
     .filter(item=>item && /html|xml/i.test(item.mediaType))
     .map(item=>resolvePath(opfPath, item.href));
 
-  // cover image
-  let coverUrl = null;
-  const coverMeta = opfDoc.querySelector('metadata meta[name="cover"]');
-  let coverId = coverMeta?.getAttribute('content');
-  let coverItem = coverId ? manifestItems[coverId] : null;
-  if(!coverItem){
-    coverItem = Object.values(manifestItems).find(i =>
-      (i.properties||'').includes('cover-image') ||
-      (i.mediaType.startsWith('image') && /cover/i.test(i.href))
-    );
-  }
   const blobCache = {};
-  if(coverItem){
-    const coverPath = resolvePath(opfPath, coverItem.href);
-    const coverFile = zip.file(coverPath) || zip.file(decodeURIComponent(coverPath));
-    if(coverFile){
-      const data = await coverFile.async('uint8array');
-      coverUrl = URL.createObjectURL(new Blob([data], { type: mimeFor(coverPath) }));
-    }
-  }
+  const coverUrl = await extractCover(zip, opfPath, opfDoc, manifestItems, chapters);
 
   let toc = null;
   try{ toc = await extractToc(zip, opfPath, manifestItems); }
   catch(e){ console.error('TOC extraction failed', e); }
 
+  const key = sourceFile || nameForFallback;
+
   return {
     title, author, zip, opfPath, chapters, toc, coverUrl,
     progress: 0, blobCache,
+    sourceFile: key,
+    chapterPageCounts: new Array(chapters.length).fill(null),
+    bookmark: getBookmark(key) || null,
     id: 'b'+Math.random().toString(36).slice(2)
   };
 }
 
-/* ---------- Loading books from the Files/ folder ---------- */
+/* ---------- Loading books ---------- */
 
 async function loadFiles(fileList){
   const files = Array.from(fileList).filter(f=>f.name.toLowerCase().endsWith('.epub'));
@@ -552,7 +638,7 @@ async function loadFiles(fileList){
   const failures = [];
   for(const file of files){
     try{
-      const book = await parseEpub(file);
+      const book = await parseEpub(file, file.name, file.name);
       library.push(book);
     }catch(err){
       console.error('Failed to parse', file.name, err);
@@ -564,59 +650,75 @@ async function loadFiles(fileList){
   renderLibrary();
 }
 
-async function loadFromBooksList(){
-  const manifestUrl = new URL('Files/Books.txt', document.baseURI).href;
+async function loadFromBooksJson(){
+  const manifestUrl = new URL('Files/Books.json', document.baseURI).href;
   let res;
   try{
     res = await fetch(manifestUrl, { cache: 'no-store' });
   }catch(err){
     showLibraryNotice(
-      `<b>Couldn't reach the Files folder.</b><br>` +
-      `Tried: <code>${manifestUrl}</code><br>` +
-      `This usually means the page is loaded from a context (like an embedded iframe or preview) where relative paths don't resolve as expected, or the network request was blocked. Try opening this page directly, or use "Add books" to load .epub files manually.`
+      `<b>Couldn't reach the Files folder.</b><br>Tried: <code>${manifestUrl}</code><br>` +
+      `This usually happens in an embedded preview where relative paths don't resolve, or the request was blocked. Try opening this page directly, or use "Add books" to load .epub files manually.`
     );
     return;
   }
   if(!res.ok){
     showLibraryNotice(
-      `<b>No book list found.</b><br>` +
-      `Tried: <code>${manifestUrl}</code> (HTTP ${res.status}).<br>` +
-      `Make sure a <code>Files</code> folder sits next to this HTML file in the repo, containing a <code>Books.txt</code> file that lists one .epub filename per line (matching case exactly — GitHub Pages is case-sensitive), and that the .epub files themselves are in that same folder.`
+      `<b>No book list found.</b><br>Tried: <code>${manifestUrl}</code> (HTTP ${res.status}).<br>` +
+      `Make sure a <code>Files</code> folder sits next to this HTML file (same folder, exact case), containing <code>Books.json</code> — a JSON array like:<br>` +
+      `<code>[{"file":"book-one.epub"},{"file":"book-two.epub"}]</code><br>` +
+      `— and that the .epub filenames match exactly, including case (GitHub Pages is case-sensitive).`
     );
     return;
   }
 
-  const listText = await res.text();
-  const entries = listText.split(/\r?\n/).map(l=>l.trim()).filter(l=>l && !l.startsWith('#'));
-  if(entries.length === 0) return;
+  const rawText = await res.text();
+  let entries;
+  try{
+    const raw = JSON.parse(rawText);
+    if(!Array.isArray(raw)) throw new Error('Books.json must be a JSON array, e.g. [{"file":"book.epub"}]');
+    entries = raw.map(item => typeof item === 'string' ? { file: item } : item)
+                 .filter(item => item && item.file);
+  }catch(err){
+    showLibraryNotice(
+      `<b>Books.json isn't valid JSON:</b> ${escapeHtml(err.message)}<br>` +
+      `Common causes: a stray bracket, a trailing comma, or an unquoted key. ` +
+      `Paste it into a JSON validator (e.g. jsonlint.com) to find the exact spot.`
+    );
+    return;
+  }
+  if(entries.length === 0){
+    showLibraryNotice(`<b>Books.json was found but is empty.</b> Add at least one entry like <code>{"file":"book.epub"}</code>.`);
+    return;
+  }
 
   showLoading('Loading your library…');
   const failures = [];
   for(const entry of entries){
-    const relPath = entry.includes('/') ? entry : `Files/${entry}`;
+    const relPath = entry.file.includes('/') ? entry.file : `Files/${entry.file}`;
     const encodedPath = relPath.split('/').map(encodeURIComponent).join('/');
     const fetchUrl = new URL(encodedPath, document.baseURI).href;
     try{
       const r = await fetch(fetchUrl, { cache: 'no-store' });
-      if(!r.ok){ failures.push(`${entry} — HTTP ${r.status} at ${fetchUrl}`); continue; }
+      if(!r.ok){ failures.push(`${entry.file} — HTTP ${r.status} at ${fetchUrl}`); continue; }
       const blob = await r.blob();
-      const fallbackName = relPath.split('/').pop();
-      const book = await parseEpub(blob, fallbackName);
+      const book = await parseEpub(blob, entry.file, entry.file);
+      if(!book.bookmark && entry.bookmark) book.bookmark = entry.bookmark;
       library.push(book);
     }catch(err){
-      failures.push(`${entry} — ${err.message}`);
+      failures.push(`${entry.file} — ${err.message}`);
     }
   }
   hideLoading();
   if(failures.length){
-    showLibraryNotice(`<b>Couldn't load ${failures.length} book${failures.length>1?'s':''} from Books.txt:</b><br>${failures.join('<br>')}`);
+    showLibraryNotice(`<b>Couldn't load ${failures.length} book${failures.length>1?'s':''} from Books.json:</b><br>${failures.map(escapeHtml).join('<br>')}`);
   }
   renderLibrary();
 }
 
 function reloadLibrary(){
   el('lib-notice').style.display = 'none';
-  loadFromBooksList();
+  loadFromBooksJson();
 }
 
 /* ---------- Library UI ---------- */
@@ -628,10 +730,12 @@ function renderLibrary(){
   library.forEach(book=>{
     const card = document.createElement('div');
     card.className = 'book-card';
+    const bm = book.bookmark;
     card.innerHTML = `
       <div class="cover">
         ${book.coverUrl ? `<img src="${book.coverUrl}" alt="">` : `<div class="fallback">${escapeHtml(book.title)}</div>`}
         ${book.progress > 0 ? `<div class="progress-pip"><i style="width:${Math.round(book.progress*100)}%"></i></div>` : ''}
+        ${bm ? `<div class="resume-badge">Resume · Page ${bm.page}</div>` : ''}
       </div>
       <div class="book-title">${escapeHtml(book.title)}</div>
       <div class="book-author">${escapeHtml(book.author)}</div>
@@ -643,17 +747,24 @@ function renderLibrary(){
 
 function escapeHtml(s){
   const d = document.createElement('div');
-  d.textContent = s;
+  d.textContent = String(s);
   return d.innerHTML;
 }
 
 async function openBook(book){
   currentBook = book;
-  currentChapterIndex = book.lastChapter || 0;
+  if(book.bookmark){
+    currentChapterIndex = book.bookmark.chapterIndex || 0;
+    currentPageInChapter = book.bookmark.pageIndexInChapter || 0;
+  }else{
+    currentChapterIndex = book.lastChapter || 0;
+    currentPageInChapter = 0;
+  }
   libraryView.style.display = 'none';
   readerView.classList.add('active');
   el('back-btn').style.display = 'inline-block';
   el('reader-title').textContent = book.title;
+  el('bookmark-btn').classList.remove('active');
   await renderChapter();
 }
 
@@ -689,11 +800,9 @@ function renderToc(){
       toggleToc(false);
       if(idx >= 0){
         currentChapterIndex = idx;
+        currentPageInChapter = 0;
         renderChapter().then(()=>{
-          if(entry.fragment){
-            const target = document.getElementById(entry.fragment);
-            if(target) target.scrollIntoView({ block:'start' });
-          }
+          if(entry.fragment) scrollToFragmentOnCurrentPage(entry.fragment);
         });
       }
     });
@@ -707,14 +816,22 @@ function toggleToc(open){
   if(open) renderToc();
 }
 
-/* ---------- Chapter rendering ---------- */
+function scrollToFragmentOnCurrentPage(fragment){
+  const target = document.getElementById(fragment);
+  if(!target) return;
+  const wrapWidth = el('page-wrap').clientWidth;
+  const targetPage = Math.floor(target.offsetLeft / wrapWidth);
+  goToPageInChapter(targetPage);
+}
+
+/* ---------- Chapter rendering + pagination ---------- */
 
 async function renderChapter(){
   const book = currentBook;
   const path = book.chapters[currentChapterIndex];
   const pageEl = el('page');
   pageEl.style.fontSize = fontSize + 'px';
-  if(!path){ pageEl.innerHTML = '<p>End of book.</p>'; chapterCssTag.textContent = ''; return; }
+  if(!path){ pageEl.innerHTML = '<p>End of book.</p>'; chapterCssTag.textContent = ''; hideLoading(); return; }
 
   showLoading('Turning the page…');
   const chapFile = book.zip.file(path) || book.zip.file(decodeURIComponent(path));
@@ -722,12 +839,9 @@ async function renderChapter(){
 
   const text = await chapFile.async('text');
   let doc = new DOMParser().parseFromString(text, 'application/xhtml+xml');
-  if(doc.querySelector('parsererror')){
-    doc = new DOMParser().parseFromString(text, 'text/html');
-  }
+  if(doc.querySelector('parsererror')) doc = new DOMParser().parseFromString(text, 'text/html');
   const body = doc.querySelector('body');
 
-  // scoped CSS from this chapter's linked stylesheets + inline <style> blocks
   try{
     const css = await buildChapterCss(doc, path, book);
     chapterCssTag.textContent = css ? `@scope (#page) {\n${css}\n}` : '';
@@ -737,7 +851,6 @@ async function renderChapter(){
   }
 
   if(body){
-    // images
     const imgs = body.querySelectorAll('img, image');
     for(const img of imgs){
       const isSvgImage = img.tagName.toLowerCase() === 'image';
@@ -751,7 +864,6 @@ async function renderChapter(){
         else img.setAttribute('src', url);
       }
     }
-    // external links open in a new tab; internal links are handled by the delegated click handler
     body.querySelectorAll('a[href^="http://"], a[href^="https://"], a[href^="mailto:"]').forEach(a=>{
       a.setAttribute('target','_blank');
       a.setAttribute('rel','noopener');
@@ -759,16 +871,94 @@ async function renderChapter(){
   }
 
   pageEl.innerHTML = body ? body.innerHTML : text;
-  el('page-wrap').scrollTop = 0;
+  pageEl.style.transform = 'translateX(0)';
+
+  await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+  layoutPages();
+
   hideLoading();
 
   book.lastChapter = currentChapterIndex;
-  book.progress = (currentChapterIndex + 1) / book.chapters.length;
-  const pct = Math.round(book.progress * 100);
+  book.progress = (currentChapterIndex + (currentPageInChapter+1)/pagesInChapter) / book.chapters.length;
+  el('chapter-progress-fill').style.width = Math.round(book.progress * 100) + '%';
   el('footer-label').textContent = `Chapter ${currentChapterIndex+1} of ${book.chapters.length}`;
-  el('chapter-progress-fill').style.width = pct + '%';
+
+  el('bookmark-btn').classList.toggle('active',
+    !!(book.bookmark && book.bookmark.chapterIndex === currentChapterIndex && book.bookmark.pageIndexInChapter === currentPageInChapter));
 
   if(el('toc-panel').classList.contains('open')) renderToc();
+}
+
+/* Horizontal reading margin. CSS multi-column padding only ever appears
+   before the first column and after the last one — not on every page — so
+   side margins can't come from box padding alone. Instead: each column is
+   sized to (page width - 2*margin), and column-gap is set to 2*margin, so
+   one full "column + gap" cycle is exactly one page width wide. That keeps
+   the page-turn step (translateX by page width) perfectly aligned with
+   where the browser actually breaks columns, on every page, at any font
+   size or screen size. */
+function pageMargin(w){
+  return Math.max(20, Math.min(64, Math.round(w * 0.07)));
+}
+
+function layoutPages(){
+  const wrap = el('page-wrap');
+  const pageEl = el('page');
+  const w = wrap.clientWidth;
+  const h = wrap.clientHeight;
+  const margin = pageMargin(w);
+
+  pageEl.style.width = w + 'px';
+  pageEl.style.height = h + 'px';
+  pageEl.style.paddingLeft = margin + 'px';
+  pageEl.style.paddingRight = margin + 'px';
+  pageEl.style.columnWidth = Math.max(1, w - margin * 2) + 'px';
+  pageEl.style.columnGap = (margin * 2) + 'px';
+
+  const totalWidth = pageEl.scrollWidth;
+  pagesInChapter = Math.max(1, Math.round(totalWidth / w));
+  currentBook.chapterPageCounts[currentChapterIndex] = pagesInChapter;
+
+  if(currentPageInChapter >= pagesInChapter) currentPageInChapter = pagesInChapter - 1;
+  if(currentPageInChapter < 0) currentPageInChapter = 0;
+
+  goToPageInChapter(currentPageInChapter, true);
+}
+
+function goToPageInChapter(pageIndex, skipUpdate){
+  const wrap = el('page-wrap');
+  const w = wrap.clientWidth;
+  pageIndex = Math.max(0, Math.min(pagesInChapter - 1, pageIndex));
+  currentPageInChapter = pageIndex;
+  el('page').style.transform = `translateX(${-pageIndex * w}px)`;
+  el('page-position').textContent = `Page ${pageIndex+1} of ${pagesInChapter}`;
+
+  if(!skipUpdate && currentBook){
+    currentBook.progress = (currentChapterIndex + (currentPageInChapter+1)/pagesInChapter) / currentBook.chapters.length;
+    el('chapter-progress-fill').style.width = Math.round(currentBook.progress * 100) + '%';
+    el('bookmark-btn').classList.toggle('active',
+      !!(currentBook.bookmark && currentBook.bookmark.chapterIndex === currentChapterIndex && currentBook.bookmark.pageIndexInChapter === currentPageInChapter));
+  }
+}
+
+async function goNextPage(){
+  if(currentPageInChapter < pagesInChapter - 1){
+    goToPageInChapter(currentPageInChapter + 1);
+  }else if(currentChapterIndex < currentBook.chapters.length - 1){
+    currentChapterIndex++;
+    currentPageInChapter = 0;
+    await renderChapter();
+  }
+}
+
+async function goPrevPage(){
+  if(currentPageInChapter > 0){
+    goToPageInChapter(currentPageInChapter - 1);
+  }else if(currentChapterIndex > 0){
+    currentChapterIndex--;
+    currentPageInChapter = 999999; // land on last page of previous chapter
+    await renderChapter();
+  }
 }
 
 function closeReader(){
@@ -779,14 +969,14 @@ function closeReader(){
   renderLibrary();
 }
 
-/* ---------- internal link navigation (footnotes, cross-chapter links) ---------- */
+/* ---------- internal link navigation ---------- */
 
 el('page').addEventListener('click', e=>{
   const a = e.target.closest('a');
   if(!a || !currentBook) return;
   const href = a.getAttribute('href');
   if(!href) return;
-  if(/^(https?:|mailto:|tel:)/i.test(href)) return; // handled natively
+  if(/^(https?:|mailto:|tel:)/i.test(href)) return;
 
   e.preventDefault();
   const [rawPath, fragment] = href.split('#');
@@ -795,19 +985,14 @@ el('page').addEventListener('click', e=>{
   const idx = rawPath ? findSpineIndex(resolved) : currentChapterIndex;
 
   if(idx === currentChapterIndex || (!rawPath && fragment)){
-    if(fragment){
-      const target = document.getElementById(fragment);
-      if(target) target.scrollIntoView({ block:'start' });
-    }
+    if(fragment) scrollToFragmentOnCurrentPage(fragment);
     return;
   }
   if(idx >= 0){
     currentChapterIndex = idx;
+    currentPageInChapter = 0;
     renderChapter().then(()=>{
-      if(fragment){
-        const target = document.getElementById(fragment);
-        if(target) target.scrollIntoView({ block:'start' });
-      }
+      if(fragment) scrollToFragmentOnCurrentPage(fragment);
     });
   }
 });
@@ -818,6 +1003,13 @@ el('add-btn').addEventListener('click', ()=>fileInput.click());
 dropzone.addEventListener('click', ()=>fileInput.click());
 fileInput.addEventListener('change', e=>loadFiles(e.target.files));
 el('reload-btn').addEventListener('click', reloadLibrary);
+el('export-btn').addEventListener('click', exportBooksJson);
+el('import-btn').addEventListener('click', ()=>el('import-file-input').click());
+el('import-file-input').addEventListener('change', e=>{
+  if(e.target.files && e.target.files[0]) importBooksJson(e.target.files[0]);
+  e.target.value = '';
+});
+el('bookmark-btn').addEventListener('click', saveCurrentBookmark);
 
 ['dragenter','dragover'].forEach(evt=>{
   dropzone.addEventListener(evt, e=>{ e.preventDefault(); dropzone.classList.add('drag'); });
@@ -835,41 +1027,50 @@ el('toc-btn').addEventListener('click', ()=>toggleToc(true));
 el('toc-close').addEventListener('click', ()=>toggleToc(false));
 el('toc-overlay').addEventListener('click', ()=>toggleToc(false));
 
-el('prev-chapter').addEventListener('click', ()=>{
-  if(currentChapterIndex > 0){ currentChapterIndex--; renderChapter(); }
-});
-el('next-chapter').addEventListener('click', ()=>{
-  if(currentChapterIndex < currentBook.chapters.length - 1){ currentChapterIndex++; renderChapter(); }
-});
+el('tap-prev').addEventListener('click', goPrevPage);
+el('tap-next').addEventListener('click', goNextPage);
+el('prev-chapter').addEventListener('click', goPrevPage);
+el('next-chapter').addEventListener('click', goNextPage);
+
 el('chapter-progress').addEventListener('click', e=>{
   const rect = e.currentTarget.getBoundingClientRect();
   const ratio = (e.clientX - rect.left) / rect.width;
   const idx = Math.min(currentBook.chapters.length-1, Math.max(0, Math.floor(ratio * currentBook.chapters.length)));
   currentChapterIndex = idx;
+  currentPageInChapter = 0;
   renderChapter();
 });
 
 el('font-inc').addEventListener('click', ()=>{
   fontSize = Math.min(28, fontSize+1);
   el('font-size-label').textContent = fontSize;
-  el('page').style.fontSize = fontSize+'px';
+  currentPageInChapter = 0;
+  renderChapter();
 });
 el('font-dec').addEventListener('click', ()=>{
   fontSize = Math.max(13, fontSize-1);
   el('font-size-label').textContent = fontSize;
-  el('page').style.fontSize = fontSize+'px';
+  currentPageInChapter = 0;
+  renderChapter();
+});
+
+let resizeTimer;
+window.addEventListener('resize', ()=>{
+  if(!readerView.classList.contains('active')) return;
+  clearTimeout(resizeTimer);
+  resizeTimer = setTimeout(()=>layoutPages(), 150);
 });
 
 document.addEventListener('keydown', e=>{
   if(!readerView.classList.contains('active')) return;
   if(el('toc-panel').classList.contains('open') && e.key === 'Escape'){ toggleToc(false); return; }
-  if(e.key === 'ArrowRight') el('next-chapter').click();
-  if(e.key === 'ArrowLeft') el('prev-chapter').click();
+  if(e.key === 'ArrowRight') goNextPage();
+  if(e.key === 'ArrowLeft') goPrevPage();
   if(e.key === 'Escape') closeReader();
 });
 
 renderLibrary();
-loadFromBooksList();
+loadFromBooksJson();
 </script>
 </body>
 </html>
